@@ -133,6 +133,9 @@ describe("listCourseFiles", () => {
           // are both something else.
           { path: "tutorials/filtering/filtering.glossary.yaml", type: "blob", sha: "s3" },
           { path: "modules/archive/old.yaml", type: "blob", sha: "s4" },
+          // dewlab's own tests/e2e/fixture/courses/ is real content — a
+          // fixture for testing the build, not a second set of courses.
+          { path: "tests/e2e/fixture/courses/fixtures.yaml", type: "blob", sha: "s6" },
         ],
       })) as typeof fetch;
 

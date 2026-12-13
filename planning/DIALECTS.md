@@ -19,7 +19,7 @@ tutorials.
 ### Where files live
 
 A tutorial is `tutorials/<id>/<id>.md`, flat: every tutorial sits directly
-under `tutorials/`, whatever course it is on. Beside it can be a practice
+under `tutorials/`, whatever module it is on. Beside it can be a practice
 page `<id>-practice.md`, glossaries `<id>.glossary.yaml` and
 `<id>-practice.glossary.yaml`, frozen releases `v<version>.md`, and
 images.
@@ -37,31 +37,32 @@ tutorial…** write these paths (`authoring.ts`, `rename.ts`). A rename
 moves the glossaries with the files and leaves images and releases their
 names.
 
-### Courses
+### Modules
 
-A tutorial does not say where it appears; a course says what it holds
-(`read_course()`, `COURSE_INDEX_FILE`, `REDIRECTS_FILE`).
+A tutorial does not say where it appears; a module says what it holds
+(`read_course()`, `COURSE_INDEX_FILE`, `REDIRECTS_FILE` — the code still
+says *course*, see `docs/VOCABULARY.md`).
 
 - `courses/<course-id>.yaml`: `title`, `code`, `status` (`draft`, `beta`
   or `live`), `card`, `description`, and `contents`, a list of series,
   each a `title` and a `tutorials` list of ids in reading order. A
   top-level `mixed:` lists mixed practice pages.
-- `courses/index.yaml`: `order:`, the course ids in the order they are
+- `courses/index.yaml`: `order:`, the module ids in the order they are
   shown.
 - `courses/redirects.yaml`: `old address: new address`, one per line.
   The build writes a stub page at each old address, and stops if a line
   points at a page it did not write, or from one it did.
 
-A tutorial can be on several courses, or on none and still build. A
-course listing a draft is skipped with a note, so a course can name next
+A tutorial can be on several modules, or on none and still build. A
+module listing a draft is skipped with a note, so a module can name next
 week's tutorial early. A practice page and a context page cannot be
 listed.
 
 *dewnote:* `courses.ts` reads these, and still accepts the older
 `modules/` directory. **Add to a series…** and **Remove from a series…**
-edit a course's lists line by line. A rename rewrites course lists and
+edit a module's lists line by line. A rename rewrites module lists and
 adds redirects for anything that was ever served (not a draft); a delete
-removes the tutorial from course lists and refuses while a redirect
+removes the tutorial from module lists and refuses while a redirect
 points at it.
 
 ### Front matter
@@ -73,7 +74,7 @@ academic year such as `"2026-2027"`), and `version` (`VERSION_RE`,
 Optional:
 
 - `status` (`STATUSES`): `draft` (left out of the build), `beta`, `live`
-  (the default) or `archived` (built, and shown in the course's Archive
+  (the default) or `archived` (built, and shown in the module's Archive
   rather than its reading order).
 - `packages`: Pyodide packages beyond the baseline, a list.
 - `datasets`: the names the cells load with `load_csv()` or
@@ -320,7 +321,7 @@ one inside a fence.
 ### Hand-written pages
 
 `pages/<name>.md` (`read_page()`): the About, home and features pages.
-`title` is the only front matter; no course, series or version.
+`title` is the only front matter; no module, series or version.
 
 Three things a page has that a tutorial does not:
 

@@ -13,7 +13,7 @@ import { mountSpine, type Spine } from "./spine.ts";
 import { mountWorkspacePalette, type WorkspacePalette } from "./workspace-palette.ts";
 import { registerCommands, clearCommands } from "./commands.ts";
 import { buildFileIndex, hasDewlabLayout, locationOf, type FileIndexEntry } from "./workspace.ts";
-import { parseCourseFiles, parseCourseIndex, isCourseFile } from "./courses.ts";
+import { parseCourseFiles, parseCourseIndex, isCourseFile, isCourseIndexFile } from "./courses.ts";
 import type { Course } from "./courses.ts";
 import { messageOf, type SaveProblem } from "./save-problem.ts";
 import { editorHelp, queryRows, requestStop, runCell } from "./runtime/pyodide-engine.ts";
@@ -617,7 +617,7 @@ export function mountShell(page: HTMLElement): Shell {
     const all: StoreFile[] = [...files].map(([path, content]) => ({ path, content }));
     // courses/index.yaml says what order the courses come in; the
     // palette and the series picker follow it.
-    const index_ = all.find((file) => /(^|\/)(courses|modules)\/index\.yaml$/.test(file.path));
+    const index_ = all.find((file) => isCourseIndexFile(file.path));
     courses = parseCourseFiles(
       all.filter((file) => isCourseFile(file.path)),
       index_ ? parseCourseIndex(index_.content) : [],

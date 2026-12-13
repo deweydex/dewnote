@@ -24,7 +24,7 @@ questions that a reader answers.
 
 dewnote is built for **dewlab**, a site that publishes tutorials from a
 folder of markdown files. It understands dewlab's layout: where tutorials
-live, how courses list them, and what the site needs in order to build a
+live, how modules list them, and what the site needs in order to build a
 page. It saves plain markdown files that dewlab can read directly. Nothing
 dewnote writes is private to dewnote.
 
@@ -145,12 +145,12 @@ Press **Ctrl+S**. The bottom of the left margin changes from
 
 If you connected GitHub, each save is a commit on your working branch.
 
-### Step 6: Add the tutorial to a course
+### Step 6: Add the tutorial to a module
 
-A new tutorial is not listed on any course yet, so readers cannot find it
+A new tutorial is not listed on any module yet, so readers cannot find it
 by browsing. Open the palette, type `add to a series`, press **Enter**,
-and choose a series. dewnote adds the tutorial to that course's list and
-saves the course file.
+and choose a series. dewnote adds the tutorial to that module's list and
+saves the module file.
 
 ### Step 7: Check it and make it live
 
@@ -191,7 +191,7 @@ From top to bottom:
 |---|---|
 | The dewnote mark | dewnote's name, level with the first line of the document. |
 | `name.md` | The file you are editing. Hover over it for its whole path. A dot after the name means it has unsaved changes. |
-| *Course › Series › Title* | Where this tutorial is listed. Click it to open the palette. A file no series lists, such as a note or a README, shows the folders it is in instead, and nothing when it sits at the top of the workspace. |
+| *Module › Series › Title* | Where this tutorial is listed. Click it to open the palette. A file no series lists, such as a note or a README, shows the folders it is in instead, and nothing when it sits at the top of the workspace. |
 | `dewlab · main → dewnote/2026-09-22` | The workspace. For GitHub, this also shows the main branch and the working branch your saves go to. |
 | A list of headings | Every heading in the document. Click one to scroll to it. |
 | A warning in orange | Something failed, usually a save. It stays until you open another document; see [When a save fails](#when-a-save-fails). |
@@ -220,7 +220,7 @@ this order:
 | **Tutorials** | Every tutorial and practice page, by title. The note on the right says which series it is in and where, for example *First Steps · 2 of 5*. |
 | **Documents** | Every other markdown file: notes, a README, a paper. A file with a `title:` in its front matter is listed by that title, and any other by its file name. |
 | **Site pages** | dewlab's own pages from the `pages/` folder, such as About and Home. |
-| **Series** | Every series on every course. Choosing one opens its first tutorial. |
+| **Series** | Every series on every module. Choosing one opens its first tutorial. |
 | **Commands** | Everything dewnote can do. The note on the right says what kind of command it is. |
 
 With nothing typed, the documents you opened most recently come first,
@@ -253,11 +253,11 @@ appear while a document is open.
 | **Run every cell** | Cells | Runs every cell from top to bottom, and stops at the first one that fails. |
 | **Stop the running cell** | Cells | Interrupts a cell that is taking too long. Variables from earlier cells are kept. |
 | **Restart Python** | Cells | Clears every variable, as if no cell had run. |
-| **Add to a series…** | Tutorial | Lists the tutorial in a series on a course. |
+| **Add to a series…** | Tutorial | Lists the tutorial in a series on a module. |
 | **Remove from a series…** | Tutorial | Takes the tutorial out of a series. The tutorial itself is not deleted. |
 | **New practice page** | Tutorial | Creates the tutorial's practice page, as a draft, and opens it. Once it exists, **Open the practice page** takes its place. |
 | **Rename this tutorial…** | Tutorial | Changes the tutorial's id, and every file that names it. See [Renaming a tutorial](#renaming-a-tutorial). |
-| **Delete this tutorial…** | Tutorial | Deletes the tutorial's folder and takes it out of every course. See [Deleting](#deleting). |
+| **Delete this tutorial…** | Tutorial | Deletes the tutorial's folder and takes it out of every module. See [Deleting](#deleting). |
 | **Duplicate this document…** | Document | Makes a copy of the file, as last saved, under a new name beside it, and opens the copy. In a folder of numbered drafts it suggests the next number: `23-for-josh` for a copy of `22-for-josh`. Not offered for a tutorial, whose versions are releases. |
 | **Move or rename this file…** | Document | Gives a page outside `tutorials/` a new path. |
 | **Delete this document…** | Document | Deletes a file that is not a tutorial's own, such as a practice page. |
@@ -376,7 +376,7 @@ version: 2026.09.22.1
 | `title` | The page's title. Required. |
 | `year` | The academic year, such as `"2026-2027"`. Required for tutorials. |
 | `version` | The release this is, as year.month.day.number. Required for tutorials. dewnote sets it when you create a tutorial or release a new version. |
-| `status` | `draft`: not on the site at all. `beta`: on the site, with a notice that it is a trial, but not listed on its course. `live`: on the site and its course. `archived`: still reachable, so readers keep their saved work, but no longer on the course. Leaving it out means `live`. |
+| `status` | `draft`: not on the site at all. `beta`: on the site, with a notice that it is a trial, but not listed on its module. `live`: on the site and its module. `archived`: still reachable, so readers keep their saved work, but no longer on the module. Leaving it out means `live`. |
 
 The site will not build if a tutorial is missing a required field or has
 any other `status`. dewlab reads other fields too; `planning/DIALECTS.md`
@@ -389,7 +389,7 @@ a rule, the text and a rule, unless the text between them is fields.
 
 Some fields from older tutorials are no longer allowed: `slug`, `module`,
 `module_title`, `series` and `order`. Where a tutorial appears is now
-decided only by the course files.
+decided only by the module files.
 
 ## Cells
 
@@ -643,7 +643,7 @@ the site uses it. In the file, each stays exactly as written.
   the lines, dewnote draws the tile, and says where it goes.
 - **Generated blocks.** A line holding only `[[search-box]]` or
   `[[course-cards]]` is replaced by the site with its search box, or a
-  card for each course. dewnote shows the line in a grey band with what
+  card for each module. dewnote shows the line in a grey band with what
   the site puts there. Any other name stops the site building, and
   dewnote says so in orange.
 
@@ -769,17 +769,17 @@ there until you open another document. It says what went wrong and what to do. T
   connect with a new token.
 - **A file already exists at that path.** Open that file instead.
 
-## Tutorials and courses
+## Tutorials and modules
 
 ### How dewlab organises tutorials
 
 - Each tutorial lives in its own folder: `tutorials/<id>/<id>.md`.
 - A tutorial can have a practice page beside it:
   `tutorials/<id>/<id>-practice.md`.
-- A **course** is described by a file in `courses/`, such as
+- A **module** is described by a file in `courses/`, such as
   `courses/maths-for-it.yaml`. It lists **series**, and each series lists
   tutorials by id, in order.
-- A tutorial is not placed by anything in its own file. Only the course
+- A tutorial is not placed by anything in its own file. Only the module
   files say where it appears.
 - dewlab's own site pages are in `pages/`.
 
@@ -796,7 +796,7 @@ With a tutorial open, run **New practice page**. dewnote creates
 `tutorials/<id>/<id>-practice.md` beside it, titled "<tutorial title> —
 Practice", with `practice_for: <id>` so dewlab links the two, the
 tutorial's `year:`, `status: draft`, and one empty cell, and opens it.
-A practice page is never listed in a course: readers reach it from its
+A practice page is never listed in a module: readers reach it from its
 tutorial.
 
 When the tutorial already has one, the palette offers **Open the
@@ -806,7 +806,7 @@ practice page** instead.
 
 Run **Add to a series…**. The list shows every series the tutorial is not
 already in, with how many tutorials each has. Choose one, and dewnote adds
-the tutorial to the end of that series in the course file and saves it.
+the tutorial to the end of that series in the module file and saves it.
 
 **Remove from a series…** does the reverse. It only appears when the
 tutorial is in at least one series.
@@ -823,7 +823,7 @@ Before anything changes, dewnote lists what it will do:
 
 - Move the tutorial's folder, renaming its file, its practice page and
   their glossaries. Images and old versions keep their names.
-- Update every course list that includes the tutorial.
+- Update every module list that includes the tutorial.
 - Update every link to it (`tutorial:<id>`) and every `practice_for:`,
   `practice_across:` or `context_for:` that names it, in every page.
 - Add a line to `courses/redirects.yaml` so the old address still leads
@@ -840,14 +840,14 @@ rename this file…** and type its new path.
 
 **Delete this tutorial…** deletes the tutorial's whole folder (its
 practice page, glossary, images and old versions) and takes it out of
-every course. **Delete this document…** deletes any other file, such as a
+every module. **Delete this document…** deletes any other file, such as a
 practice page on its own.
 
 dewnote refuses to delete a page while another file still points at it,
 and says which files do. Change those first. A deleted live tutorial
 breaks every reader's link to it, so for a tutorial that is no longer
 taught, setting its status to `archived` is usually better: it stays on
-the site and its links keep working, but the course shows it in its
+the site and its links keep working, but the module shows it in its
 Archive rather than in the reading order.
 
 On GitHub the deleted files stay in the repository's history. In a
@@ -890,7 +890,7 @@ would show: the newest `live` version, or if none is live, the newest.
 
 **Find and replace in every document…** (Ctrl+Shift+F) opens a panel
 that searches every markdown document in the workspace, front matter
-included. Course files are not searched; change those with **Add to a
+included. Module files are not searched; change those with **Add to a
 series…** and **Remove from a series…**.
 
 - Type in **Find**. The matches appear as you type, each with its file
@@ -984,9 +984,6 @@ with `exec` in its first line.
 **Commit.** One saved change on GitHub. Each save in a GitHub workspace
 makes one.
 
-**Course.** A set of series, described by a file in `courses/`. The code
-sometimes calls a course a *module*; they are the same thing.
-
 **Draft.** A tutorial with `status: draft`. The site does not show it to
 readers.
 
@@ -1003,6 +1000,10 @@ so they should not change once readers have used them.
 site is built from. dewnote never saves to it directly.
 
 **Markdown.** The plain-text format tutorials are written in.
+
+**Module.** A set of series, described by a file in `courses/` — a QQI
+unit, such as Computational Methods, not the whole programme. The code
+calls it a *course* (`courses.ts`, the `courses/` directory itself).
 
 **Palette.** The search box opened with Ctrl+K, which finds documents and
 runs commands.
@@ -1022,7 +1023,7 @@ the main branch, so that a reviewer can read the changes first.
 **Release.** Freezing a live tutorial's current version and making your
 edits the next one. See [Releasing a new version](#releasing-a-new-version).
 
-**Series.** An ordered list of tutorials within a course.
+**Series.** An ordered list of tutorials within a module.
 
 **Site page.** One of dewlab's own pages in `pages/`, such as About.
 

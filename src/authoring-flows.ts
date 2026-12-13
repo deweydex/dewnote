@@ -126,7 +126,7 @@ export function authoringFlows(ctx: ShellContext): AuthoringFlows {
         mode === "add" ? "Add this tutorial to a series" : "Remove this tutorial from a series",
         choices,
         already.length === 0
-          ? "It is not in any series yet, so readers cannot reach it from a course."
+          ? "It is not in any series yet, so readers cannot reach it from a module."
           : `It is in ${already.map((where) => `${where.courseTitle} › ${where.seriesTitle}`).join(", ")}.`,
       );
       if (!picked) return;

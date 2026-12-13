@@ -102,7 +102,7 @@ export function mountFindPanel(host: FindHost): FindPanel {
     hits = query ? host.search(query, options()) : [];
     const documents = new Set(hits.map((hit) => hit.path)).size;
     summary.textContent = replaced + (!query
-      ? "Every document in the workspace, front matter included. Course files are not searched."
+      ? "Every document in the workspace, front matter included. Module files are not searched."
       : hits.length === 0
         ? "No matches."
         : `${hits.length} match${hits.length === 1 ? "" : "es"} in ${documents} document${documents === 1 ? "" : "s"}` +

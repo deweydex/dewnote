@@ -82,7 +82,7 @@ describe("planRename", () => {
   test("says what it will change", () => {
     expect(summary).toEqual([
       "Moves tutorials/old-name/ to tutorials/new-name/ (5 files).",
-      "Updates 1 course list.",
+      "Updates 1 module list.",
       "Updates links or references in 3 other pages.",
       "Sends the old addresses on to the new, in courses/redirects.yaml.",
     ]);

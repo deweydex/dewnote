@@ -46,11 +46,11 @@ export const TUTORIAL_STATUSES = ["draft", "beta", "live", "archived"] as const;
 /** dewlab's `MOVED_FRONTMATTER`: fields a tutorial used to carry, which
  * the build now refuses, and where the information lives instead. */
 const MOVED_FIELDS: Record<string, string> = {
-  order: "the course file under courses/ lists tutorials in reading order",
+  order: "the module file under courses/ lists tutorials in reading order",
   slug: "the folder name is the tutorial's id",
-  module: "the course file that lists this tutorial says which course it is on",
-  module_title: "the course file's own `title:` names the course",
-  series: "a series is a heading in the course file under courses/",
+  module: "the module file that lists this tutorial already says which module it belongs to",
+  module_title: "the module file's own `title:` names the module",
+  series: "a series is a heading in the module file under courses/",
 };
 
 /** A fence's language is its info string's first word. */
