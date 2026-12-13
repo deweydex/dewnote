@@ -60,18 +60,35 @@ export interface Course {
 
 const YAML_SUFFIX = ".yaml";
 
-/** Course files, by path: anything directly inside a `courses/` or
- * legacy `modules/` directory, except the two that aren't courses.
- * `index.yaml` carries the order courses are shown in and
- * `redirects.yaml` maps old addresses to new ones; neither lists
- * tutorials. */
+/** Course files, by path: anything directly inside the repository's own
+ * top-level `courses/` or legacy `modules/` directory, except the two
+ * that aren't courses. `index.yaml` carries the order courses are shown
+ * in and `redirects.yaml` maps old addresses to new ones; neither lists
+ * tutorials.
+ *
+ * Exactly two segments, not merely a last-two-segments match: a
+ * repository can have its own `courses/` directory anywhere else too —
+ * dewlab's own `tests/e2e/fixture/courses/` is real content, a fixture
+ * for testing the build rather than a second set of courses to show a
+ * reader. A path check that only looked at the immediate parent name
+ * read those fixture files as real courses sitting alongside the actual
+ * ones. */
 export function isCourseFile(path: string): boolean {
   if (!path.endsWith(YAML_SUFFIX)) return false;
   const segments = path.split("/");
-  const fileName = segments[segments.length - 1]!;
-  const parent = segments[segments.length - 2];
+  if (segments.length !== 2) return false;
+  const [parent, fileName] = segments as [string, string];
   if (parent !== "courses" && parent !== "modules") return false;
   return fileName !== "index.yaml" && fileName !== "redirects.yaml";
+}
+
+/** The one file `isCourseFile` excludes that `reindex` (shell.ts) still
+ * needs to find on its own — the repository's own top-level
+ * `courses/index.yaml` or `modules/index.yaml`, root-anchored for the
+ * same reason `isCourseFile` is: a fixture directory's own `index.yaml`
+ * is not the real one. */
+export function isCourseIndexFile(path: string): boolean {
+  return path === "courses/index.yaml" || path === "modules/index.yaml";
 }
 
 /** `courses/index.yaml`'s own `order:` list — the order the courses are

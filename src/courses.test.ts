@@ -35,11 +35,20 @@ contents:
 `;
 
 describe("isCourseFile", () => {
-  test("a course file directly inside current courses/ or legacy modules/", () => {
+  test("a course file directly inside the repository's own top-level courses/ or legacy modules/", () => {
     expect(isCourseFile("courses/web-authoring.yaml")).toBe(true);
-    expect(isCourseFile("some/checkout/courses/web-authoring.yaml")).toBe(true);
     expect(isCourseFile("modules/web-authoring.yaml")).toBe(true);
-    expect(isCourseFile("some/checkout/modules/web-authoring.yaml")).toBe(true);
+  });
+
+  test("a courses/ or modules/ directory anywhere but the top level is someone else's content, not a second set of courses", () => {
+    // dewlab's own tests/e2e/fixture/courses/ is real content: a fixture
+    // for testing the build, not a course to show a reader. A match on
+    // the immediate parent name alone, with no regard for what comes
+    // before it, read those fixture files as real courses sitting
+    // alongside the actual ones.
+    expect(isCourseFile("tests/e2e/fixture/courses/fixtures.yaml")).toBe(false);
+    expect(isCourseFile("some/checkout/courses/web-authoring.yaml")).toBe(false);
+    expect(isCourseFile("some/checkout/modules/web-authoring.yaml")).toBe(false);
   });
 
   test("index.yaml and redirects.yaml are not courses", () => {

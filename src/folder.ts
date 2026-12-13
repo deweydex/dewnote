@@ -72,9 +72,13 @@ export async function listMarkdownFiles(root: DirectoryLike): Promise<FolderFile
  * alongside `listMarkdownFiles`'s front-matter index. `index.yaml` and
  * `redirects.yaml` come back too: both live in the same directory, the
  * first carries the order the courses are shown in, and `isCourseFile`
- * is what tells them apart. */
+ * is what tells them apart.
+ *
+ * Anchored to `root`'s own top level: a `courses/` directory nested
+ * somewhere deeper in the tree (a fixture directory, say) is someone
+ * else's content, not a second set of courses to show a reader. */
 export async function listCourseFiles(root: DirectoryLike): Promise<FolderFile[]> {
-  return walk(root, (path) => /(^|\/)(?:courses|modules)\/[^/]+\.yaml$/.test(path));
+  return walk(root, (path) => /^(?:courses|modules)\/[^/]+\.yaml$/.test(path));
 }
 
 /** Every image under `root`, by path. The editor never opens one, so

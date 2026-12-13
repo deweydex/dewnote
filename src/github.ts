@@ -292,9 +292,17 @@ export async function listImageFiles(repo: RepoRef, ref: string, token: string):
  * fetch rather than one call serving both lists: simpler than threading
  * a second predicate through every caller of `listMarkdownFiles`, at the
  * cost of one extra (cheap, per the same reasoning above) request when
- * both are actually needed. */
+ * both are actually needed.
+ *
+ * Anchored to the repository's own top level only — courses.ts's
+ * `isCourseFile` makes the same distinction for the same reason: a
+ * `courses/` directory anywhere deeper is someone else's content (a
+ * fixture directory, say), not a second set of courses. This still
+ * includes `index.yaml`/`redirects.yaml` themselves, which the shell
+ * reads on its own after this — `isCourseFile` is what excludes those
+ * two from the ones actually parsed as courses. */
 export async function listCourseFiles(repo: RepoRef, ref: string, token: string): Promise<RepoFile[]> {
-  return listMatchingFiles(repo, ref, token, (path) => /(^|\/)(?:courses|modules)\/[^/]+\.yaml$/.test(path));
+  return listMatchingFiles(repo, ref, token, (path) => /^(?:courses|modules)\/[^/]+\.yaml$/.test(path));
 }
 
 export async function getFileContent(
