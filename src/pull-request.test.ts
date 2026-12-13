@@ -32,7 +32,7 @@ describe("suggestTitle", () => {
   });
 
   test("with no documents, says what the files are", () => {
-    expect(suggestTitle([{ path: "courses/one.yaml", status: "modified" }], titleOf)).toBe("Update course lists");
+    expect(suggestTitle([{ path: "courses/one.yaml", status: "modified" }], titleOf)).toBe("Update module lists");
   });
 });
 

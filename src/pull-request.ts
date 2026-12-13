@@ -47,7 +47,7 @@ export function suggestTitle(changes: readonly BranchChange[], titleOf: (path: s
   const documents = changes.filter(isDocument);
   if (documents.length === 0) {
     return changes.some((change) => /(^|\/)courses\//.test(change.path))
-      ? "Update course lists"
+      ? "Update module lists"
       : `Update ${changes.length} file${changes.length === 1 ? "" : "s"}`;
   }
   const lead = documents.find((change) => tutorialIdOf(change.path)) ?? documents[0]!;

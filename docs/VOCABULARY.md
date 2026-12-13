@@ -39,22 +39,35 @@ were downloads), "Open a Jupyter notebook…" (an import).
 palette group holding the exports, and opening a pull request. None of
 them makes anything public, which is what a reader hears in the word.
 
-### Courses, series, tutorials
+### Modules, series, tutorials
 
 | Word | Means |
 |---|---|
-| **Course** | A file in `courses/` listing series. The code says *course* too (`courses.ts`, `Course`). The one *module* left is a dewstack page's `module:` front-matter field, which is data dewnote reads, not a name it chose. |
-| **Series** | An ordered list of tutorial ids inside a course. |
+| **Module** | A file in `courses/` listing series — one QQI-accredited unit (5N0554, say), not the whole programme a student enrols in. The code still says *course* (`courses.ts`, `Course`, the `courses/` directory itself): nothing here renames a file, a type or a directory, only what the interface calls the thing to a reader. |
+| **Series** | An ordered list of tutorial ids inside a module. |
 | **Tutorial** | A page in `tutorials/<id>/<id>.md`. |
 | **Practice page** | `tutorials/<id>/<id>-practice.md`. |
 | **Site page** | One of dewlab's own pages in `pages/`. |
-| **Add to a series… / Remove from a series…** | Edit a course file's list. |
+| **Add to a series… / Remove from a series…** | Edit a module file's list. |
 | **Id** | A tutorial's folder name, file name and address. **Rename this tutorial…** changes it. |
-| **Rename / Move / Delete** | *Rename* changes a tutorial's id; *Move or rename this file* changes any other page's path; *Delete* removes a file. A tutorial is never *moved*: where it sits is the course files' business. |
+| **Rename / Move / Delete** | *Rename* changes a tutorial's id; *Move or rename this file* changes any other page's path; *Delete* removes a file. A tutorial is never *moved*: where it sits is the module files' business. |
 
 *Retired:* **Place this tutorial…**, which also silently removed a
 tutorial when the chosen series already listed it. Adding and removing
 are now two commands, each offering only the series it can act on.
+
+*Retired:* **Course**, for the same file this still calls *module*. A
+QQI module like Computational Methods (5N0554) is one accredited unit; in
+Irish English *course* names the whole programme a student enrols in —
+Josh's own point, and the reason this reverses an earlier decision here
+that kept *course* for consistency with the code. The code's own naming
+(`courses.ts`, the `courses/` directory) is left alone: renaming a
+directory dewlab's build still reads from is a change to dewlab, not a
+wording choice dewnote can make on its own. A dewstack page's own
+`module:` front-matter field is unrelated data from a different product,
+predating this decision — see `checks.ts`'s `MOVED_FIELDS` for dewlab's
+own retired field of the same name, which this collides with in name
+only.
 
 ### Document, page, workspace
 

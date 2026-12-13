@@ -84,9 +84,9 @@ export function shellCommands(
       id: "place",
       label: "Add to a series…",
       section: "Tutorial",
-      keywords: ["course", "series", "module", "place", "contents", "list"],
-      detail: "Lists this tutorial in a series on a course. Only the course file changes.",
-      // A workspace with no course files has no series to add it to.
+      keywords: ["module", "course", "series", "place", "contents", "list"],
+      detail: "Lists this tutorial in a series on a module. Only the module file changes.",
+      // A workspace with no module files has no series to add it to.
       available: () => authoring.openTutorialId() !== undefined && ctx.courses().length > 0,
       run: () => void authoring.placeTutorial("add"),
     },
@@ -94,7 +94,7 @@ export function shellCommands(
       id: "unplace",
       label: "Remove from a series…",
       section: "Tutorial",
-      keywords: ["course", "series", "module", "take out", "contents", "unlist"],
+      keywords: ["module", "course", "series", "take out", "contents", "unlist"],
       detail: "Takes this tutorial out of a series. The tutorial itself is not deleted.",
       available: () => {
         const id = authoring.openTutorialId();
@@ -134,7 +134,7 @@ export function shellCommands(
       label: "Rename this tutorial…",
       section: "Tutorial",
       keywords: ["id", "address", "url", "folder", "move", "slug"],
-      detail: "Changes its id, folder and web address, and every course list, link and redirect that names it.",
+      detail: "Changes its id, folder and web address, and every module list, link and redirect that names it.",
       available: () => tutorialId() !== undefined,
       run: () => void files.renameTutorial(),
     },
@@ -177,7 +177,7 @@ export function shellCommands(
       label: "Delete this tutorial…",
       section: "Tutorial",
       keywords: ["remove", "trash", "folder"],
-      detail: "Removes its folder and its place in every course. Refused while other pages link to it.",
+      detail: "Removes its folder and its place in every module. Refused while other pages link to it.",
       available: () => tutorialId() !== undefined,
       run: () => void files.deleteDocument(),
     },

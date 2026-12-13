@@ -260,7 +260,7 @@ export function planRename({ files, folderNames, from, to }: RenameInput): Plan 
   const summary = [`Moves ${folder}/ to ${target}/ (${plural(inFolder.size, "file")}).`];
   const courses = [...rewritten].filter(isCourse);
   const pages = [...rewritten].filter((path) => path.endsWith(".md"));
-  if (courses.length) summary.push(`Updates ${plural(courses.length, "course list")}.`);
+  if (courses.length) summary.push(`Updates ${plural(courses.length, "module list")}.`);
   if (pages.length) summary.push(`Updates links or references in ${plural(pages.length, "other page")}.`);
   if (added.length) summary.push(`Sends the old ${added.length === 1 ? "address" : "addresses"} on to the new, in ${redirects}.`);
   return { changes, summary, moves };
@@ -332,7 +332,7 @@ export function planDeleteTutorial({ files, folderNames, id }: DeleteTutorialInp
     }
   }
   const summary = [`Deletes ${folder}/ (${plural(inFolder.size, "file")}).`];
-  if (courses) summary.push(`Takes it out of ${plural(courses, "course list")}.`);
+  if (courses) summary.push(`Takes it out of ${plural(courses, "module list")}.`);
   return { changes, summary, moves: new Map() };
 }
 
